@@ -21756,8 +21756,8 @@ __metadata:
   linkType: hard
 
 "@storybook/addon-vitest@npm:^10.2.13":
-  version: 10.2.13
-  resolution: "@storybook/addon-vitest@npm:10.2.13"
+  version: 10.3.4
+  resolution: "@storybook/addon-vitest@npm:10.3.4"
   dependencies:
     "@storybook/global": "npm:^5.0.0"
     "@storybook/icons": "npm:^2.0.1"
@@ -21765,7 +21765,7 @@ __metadata:
     "@vitest/browser": ^3.0.0 || ^4.0.0
     "@vitest/browser-playwright": ^4.0.0
     "@vitest/runner": ^3.0.0 || ^4.0.0
-    storybook: ^10.2.13
+    storybook: ^10.3.4
     vitest: ^3.0.0 || ^4.0.0
   peerDependenciesMeta:
     "@vitest/browser":
@@ -21776,7 +21776,7 @@ __metadata:
       optional: true
     vitest:
       optional: true
-  checksum: 10c0/4345cb6bf4a4d772ca9bad5f5806facef499d8b370627c5d972bcf541a08082c8d2338ee16f9a851aa5b6e564247b0de8dbc68dafb1e0559a2428f7a93396cac
+  checksum: 10c0/07863eb01c830c460e69669e5b099b0b2abaf425e5da80dd79b8dd7427c9647d5ee6e8d8e678e3e7d6c7a790dadf4dd4f2ba6a210f782730f61ede98d33aace1
   languageName: node
   linkType: hard
 
