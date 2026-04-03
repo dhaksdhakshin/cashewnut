@@ -1,0 +1,11 @@
+#!/bin/bash
+set -e
+
+mkdir -p ~/.config/systemd/user
+[ -f cashewnutcrm.service ] || { echo "Error: cashewnutcrm.service not found"; exit 1; }
+cp cashewnutcrm.service ~/.config/systemd/user
+
+
+systemctl --user daemon-reload
+systemctl --user enable cashewnutcrm.service
+systemctl --user start cashewnutcrm.service

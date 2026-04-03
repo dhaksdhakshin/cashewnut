@@ -1,0 +1,114 @@
+{
+  "folders": [
+    {
+      "name": "ROOT",
+      "path": "../"
+    },
+    {
+      "name": "packages/cashewnut-docker",
+      "path": "../packages/cashewnut-docker"
+    },
+    {
+      "name": "packages/cashewnut-front",
+      "path": "../packages/cashewnut-front"
+    },
+    {
+      "name": "packages/cashewnut-ui",
+      "path": "../packages/cashewnut-ui"
+    },
+    {
+      "name": "packages/cashewnut-emails",
+      "path": "../packages/cashewnut-emails"
+    },
+    {
+      "name": "packages/cashewnut-shared",
+      "path": "../packages/cashewnut-shared"
+    },
+    {
+      "name": "packages/cashewnut-server",
+      "path": "../packages/cashewnut-server"
+    },
+    {
+      "name": "packages/cashewnut-utils",
+      "path": "../packages/cashewnut-utils"
+    },
+    {
+      "name": "packages/cashewnut-zapier",
+      "path": "../packages/cashewnut-zapier"
+    },
+    {
+      "name": "packages/cashewnut-oxlint-rules",
+      "path": "../packages/cashewnut-oxlint-rules"
+    },
+    {
+      "name": "packages/cashewnut-e2e-testing",
+      "path": "../packages/cashewnut-e2e-testing"
+    }
+  ],
+  "settings": {
+    "editor.formatOnSave": false,
+    "files.eol": "auto",
+    "[typescript]": {
+      "editor.formatOnSave": true,
+      "editor.defaultFormatter": "esbenp.prettier-vscode",
+      "editor.codeActionsOnSave": {
+        "source.fixAll.oxc": "explicit",
+        "source.addMissingImports": "always"
+      }
+    },
+    "[javascript]": {
+      "editor.formatOnSave": true,
+      "editor.defaultFormatter": "esbenp.prettier-vscode",
+      "editor.codeActionsOnSave": {
+        "source.fixAll.oxc": "explicit",
+        "source.addMissingImports": "always"
+      }
+    },
+    "[typescriptreact]": {
+      "editor.formatOnSave": true,
+      "editor.defaultFormatter": "esbenp.prettier-vscode",
+      "editor.codeActionsOnSave": {
+        "source.fixAll.oxc": "explicit",
+        "source.addMissingImports": "always"
+      }
+    },
+    "[json]": {
+      "editor.formatOnSave": true
+    },
+    "javascript.format.enable": false,
+    "typescript.format.enable": false,
+    "cSpell.enableFiletypes": [
+      "!javascript",
+      "!json",
+      "!typescript",
+      "!typescriptreact",
+      "md",
+      "mdx"
+    ],
+    "cSpell.words": [
+      "cashewnuthq"
+    ],
+    "typescript.preferences.importModuleSpecifier": "non-relative",
+    "[javascript][typescript][typescriptreact]": {
+      "editor.codeActionsOnSave": {
+        "source.fixAll.oxc": "explicit",
+        "source.addMissingImports": "always"
+      }
+    },
+    "search.exclude": {
+      "**/.yarn": true,
+    },
+    "files.exclude": {
+      "packages/": true
+    },
+    "oxc.lint.enable": true,
+    "jest.runMode": "on-demand",
+    "jest.disabledWorkspaceFolders": [
+      "ROOT",
+      "packages/cashewnut-zapier",
+      "packages/cashewnut-docker",
+      "packages/cashewnut-utils",
+      "packages/cashewnut-postgres"
+    ]
+  }
+}

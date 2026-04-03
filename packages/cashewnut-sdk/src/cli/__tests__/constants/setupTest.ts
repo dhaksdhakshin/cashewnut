@@ -1,0 +1,23 @@
+import { writeFile } from 'node:fs/promises';
+import * as path from 'path';
+import { beforeAll } from 'vitest';
+
+import { ensureDir } from '@/cli/utilities/file/fs-utils';
+import { getConfigPath } from '@/cli/utilities/config/get-config-path';
+
+const testConfigPath = getConfigPath();
+
+beforeAll(async () => {
+  await ensureDir(path.dirname(testConfigPath));
+
+  const configFile = {
+    profiles: {
+      default: {
+        apiUrl: process.env.CASHEWNUT_API_URL,
+        apiKey: process.env.CASHEWNUT_API_KEY,
+      },
+    },
+  };
+
+  await writeFile(testConfigPath, JSON.stringify(configFile, null, 2));
+});

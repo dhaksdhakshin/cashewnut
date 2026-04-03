@@ -1,9 +1,9 @@
 ---
-description: Process and guidelines for creating release changelogs for Twenty CRM
+description: Process and guidelines for creating release changelogs for Cashewnut CRM
 globs: ["**/releases/*.mdx", "**/releases/**"]
 alwaysApply: false
 ---
-# Twenty Release Changelog Process
+# Cashewnut Release Changelog Process
 
 Complete guide for creating release changelogs, including codebase research, file structure, and content guidelines.
 
@@ -40,23 +40,23 @@ If feature descriptions are not provided or need enhancement, research the codeb
 ### Where to Look
 
 **For Workflow Features:**
-- Frontend: `packages/twenty-front/src/modules/workflow/`
-- Backend: `packages/twenty-server/src/modules/workflow/`
-- Components: `packages/twenty-front/src/modules/workflow/components/`
+- Frontend: `packages/cashewnut-front/src/modules/workflow/`
+- Backend: `packages/cashewnut-server/src/modules/workflow/`
+- Components: `packages/cashewnut-front/src/modules/workflow/components/`
 
 **For UI/UX Changes:**
-- Components: `packages/twenty-front/src/modules/ui/`
-- Layout: `packages/twenty-front/src/modules/layout/`
-- Design system: `packages/twenty-ui/src/`
+- Components: `packages/cashewnut-front/src/modules/ui/`
+- Layout: `packages/cashewnut-front/src/modules/layout/`
+- Design system: `packages/cashewnut-ui/src/`
 
 **For Backend/API Features:**
-- Server modules: `packages/twenty-server/src/modules/`
-- Entities: `packages/twenty-server/src/entities/`
+- Server modules: `packages/cashewnut-server/src/modules/`
+- Entities: `packages/cashewnut-server/src/entities/`
 - Services: Look for `*.service.ts` files
 
 **For Database/ORM Changes:**
-- Migrations: `packages/twenty-server/src/database/typeorm/`
-- Entities: `packages/twenty-server/src/entities/`
+- Migrations: `packages/cashewnut-server/src/database/typeorm/`
+- Entities: `packages/cashewnut-server/src/entities/`
 
 ### Research Commands
 
@@ -71,11 +71,11 @@ git log --since="2 weeks ago" --oneline --no-merges
 git log v1.7.0..v1.8.0 --oneline
 
 # Search for specific feature keywords in code
-grep -r "iterator" packages/twenty-front/src/modules/workflow/
-grep -r "bulk select" packages/twenty-front/src/modules/workflow/
+grep -r "iterator" packages/cashewnut-front/src/modules/workflow/
+grep -r "bulk select" packages/cashewnut-front/src/modules/workflow/
 
 # Find recent changes in specific directory
-git log --since="2 weeks ago" --oneline -- packages/twenty-front/src/modules/workflow/
+git log --since="2 weeks ago" --oneline -- packages/cashewnut-front/src/modules/workflow/
 ```
 
 ### Using Codebase Search
@@ -92,7 +92,7 @@ Use the AI codebase search to find:
 **IMPORTANT**: Always start from an up-to-date main branch to avoid merge conflicts and ensure the changelog is based on the latest code.
 
 ```bash
-cd /Users/thomascolasdesfrancs/code/twenty
+cd /Users/thomascolasdesfrancs/code/cashewnut
 git checkout main
 git pull origin main
 git checkout -b {VERSION}
@@ -105,24 +105,24 @@ Replace `{VERSION}` with the actual version number (e.g., `1.9.0`)
 ### 2. Create File Structure
 
 **Create changelog file:**
-- Path: `packages/twenty-website/src/content/releases/{VERSION}.mdx`
-- Example: `packages/twenty-website/src/content/releases/1.9.0.mdx`
+- Path: `packages/cashewnut-website/src/content/releases/{VERSION}.mdx`
+- Example: `packages/cashewnut-website/src/content/releases/1.9.0.mdx`
 
 **Create image folder:**
-- Path: `packages/twenty-website/public/images/releases/{MINOR_VERSION}/`
-- Example for version 1.9.0: `packages/twenty-website/public/images/releases/1.9/`
-- Example for version 2.0.0: `packages/twenty-website/public/images/releases/2.0/`
+- Path: `packages/cashewnut-website/public/images/releases/{MINOR_VERSION}/`
+- Example for version 1.9.0: `packages/cashewnut-website/public/images/releases/1.9/`
+- Example for version 2.0.0: `packages/cashewnut-website/public/images/releases/2.0/`
 
 ```bash
 # Create the image folder
-mkdir -p packages/twenty-website/public/images/releases/{MINOR_VERSION}
+mkdir -p packages/cashewnut-website/public/images/releases/{MINOR_VERSION}
 ```
 
 ### 3. Move Illustration Files
 
 **Source:** `/Users/thomascolasdesfrancs/Downloads/🆕`
 
-**Destination:** `packages/twenty-website/public/images/releases/{MINOR_VERSION}/`
+**Destination:** `packages/cashewnut-website/public/images/releases/{MINOR_VERSION}/`
 
 **Naming Convention:** `{VERSION}-descriptive-name.png`
 
@@ -132,7 +132,7 @@ Examples:
 
 ```bash
 # Move and rename files
-cp ~/Downloads/🆕/source-file.png packages/twenty-website/public/images/releases/{MINOR_VERSION}/{VERSION}-feature-name.png
+cp ~/Downloads/🆕/source-file.png packages/cashewnut-website/public/images/releases/{MINOR_VERSION}/{VERSION}-feature-name.png
 ```
 
 ### 4. Research Features (if needed)
@@ -178,10 +178,10 @@ Description of the third feature.
 - Focus on user benefits, not technical implementation
 - Use active voice
 - Start with what the user can now do
-- **NEVER mention the brand name "Twenty"** in changelog text - use "your workspace", "the platform", or similar neutral references instead
+- **NEVER mention the brand name "Cashewnut"** in changelog text - use "your workspace", "the platform", or similar neutral references instead
 
 **Reference Previous Changelogs:**
-- Check `packages/twenty-website/src/content/releases/` for examples
+- Check `packages/cashewnut-website/src/content/releases/` for examples
 - Recent releases: 1.7.0.mdx, 1.6.0.mdx, 1.5.0.mdx
 
 ### 6. Review
@@ -189,10 +189,10 @@ Description of the third feature.
 Open the changelog file for review:
 ```bash
 # Open in Cursor
-cursor packages/twenty-website/src/content/releases/{VERSION}.mdx
+cursor packages/cashewnut-website/src/content/releases/{VERSION}.mdx
 
 # Open image folder to verify illustrations
-open packages/twenty-website/public/images/releases/{MINOR_VERSION}
+open packages/cashewnut-website/public/images/releases/{MINOR_VERSION}
 ```
 
 Review checklist:
@@ -220,8 +220,8 @@ I've created the changelog for version {VERSION}. Here's the content for your re
 [Show full MDX content]
 
 Images moved to:
-- packages/twenty-website/public/images/releases/{MINOR_VERSION}/{VERSION}-feature-1.png
-- packages/twenty-website/public/images/releases/{MINOR_VERSION}/{VERSION}-feature-2.png
+- packages/cashewnut-website/public/images/releases/{MINOR_VERSION}/{VERSION}-feature-1.png
+- packages/cashewnut-website/public/images/releases/{MINOR_VERSION}/{VERSION}-feature-2.png
 
 Please review the content. Once you approve, I'll commit the changes and create the pull request.
 ```
@@ -240,8 +240,8 @@ Possible user responses:
 git status
 
 # Add files
-git add packages/twenty-website/src/content/releases/{VERSION}.mdx
-git add packages/twenty-website/public/images/releases/{MINOR_VERSION}/
+git add packages/cashewnut-website/src/content/releases/{VERSION}.mdx
+git add packages/cashewnut-website/public/images/releases/{MINOR_VERSION}/
 
 # Commit
 git commit -m "Add {VERSION} release changelog"
@@ -264,13 +264,13 @@ This release includes:
 - Feature 2
 - Feature 3
 
-Changelog file: \`packages/twenty-website/src/content/releases/{VERSION}.mdx\`
+Changelog file: \`packages/cashewnut-website/src/content/releases/{VERSION}.mdx\`
 Release date: {DATE}" \
   --base main \
   --head {VERSION}
 ```
 
-Or visit: `https://github.com/twentyhq/twenty/pull/new/{VERSION}`
+Or visit: `https://github.com/cashewnuthq/cashewnut/pull/new/{VERSION}`
 
 ## File Naming Conventions
 
@@ -278,13 +278,13 @@ Or visit: `https://github.com/twentyhq/twenty/pull/new/{VERSION}`
 - **Format**: `{MAJOR}.{MINOR}.{PATCH}.mdx`
 - **Convention**: One file per complete version
 - **Examples**: `1.6.0.mdx`, `1.7.0.mdx`, `2.0.0.mdx`
-- **Location**: `packages/twenty-website/src/content/releases/`
+- **Location**: `packages/cashewnut-website/src/content/releases/`
 
 ### Image Folders
 - **Format**: `{MAJOR}.{MINOR}/`
 - **Convention**: One folder per minor version (shared across patches)
 - **Examples**: `1.6/`, `1.7/`, `2.0/`
-- **Location**: `packages/twenty-website/public/images/releases/`
+- **Location**: `packages/cashewnut-website/public/images/releases/`
 
 ### Image Files
 - **Format**: `{VERSION}-descriptive-name.png`
@@ -309,8 +309,8 @@ Features to document:
 3. ___________________________
 
 Branch name: {VERSION}
-Changelog path: packages/twenty-website/src/content/releases/{VERSION}.mdx
-Images path: packages/twenty-website/public/images/releases/{MINOR_VERSION}/
+Changelog path: packages/cashewnut-website/src/content/releases/{VERSION}.mdx
+Images path: packages/cashewnut-website/public/images/releases/{MINOR_VERSION}/
 ```
 
 ## Tips

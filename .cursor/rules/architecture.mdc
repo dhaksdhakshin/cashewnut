@@ -1,10 +1,10 @@
 ---
-description: Twenty CRM architecture overview - monorepo structure, tech stack, and development principles
+description: Cashewnut CRM architecture overview - monorepo structure, tech stack, and development principles
 globs: []
 alwaysApply: true
 ---
 
-# Twenty Architecture
+# Cashewnut Architecture
 
 ## Tech Stack
 - **Frontend**: React 18, TypeScript, Jotai, Styled Components, Vite
@@ -14,11 +14,11 @@ alwaysApply: true
 ## Package Structure
 ```
 packages/
-├── twenty-front/     # React app
-├── twenty-server/    # NestJS API  
-├── twenty-ui/        # Shared components
-├── twenty-shared/    # Common types/utils
-└── twenty-emails/    # Email templates
+├── cashewnut-front/     # React app
+├── cashewnut-server/    # NestJS API  
+├── cashewnut-ui/        # Shared components
+├── cashewnut-shared/    # Common types/utils
+└── cashewnut-emails/    # Email templates
 ```
 
 ## Key Principles

@@ -1,0 +1,71 @@
+#!/bin/bash
+set -e
+if [ ! -f "$(dirname "$0")/.env" ]; then
+    echo "Error: .env file not found"
+    exit 1
+fi
+source "$(dirname "$0")/.env"
+
+## steps to cleanup and start over from scratch - useful when testing
+#podman pod stop cashewnut-pod
+#podman pod rm cashewnut-pod
+#podman volume rm cashewnut-db-data cashewnut-server-data cashewnut-redis-data
+# end of cleanup
+
+podman volume create cashewnut-db-data
+podman volume create cashewnut-server-data
+podman volume create cashewnut-redis-data
+
+podman pod create --name cashewnut-pod -p 127.0.0.1:8080:3000
+
+podman run -d --pod cashewnut-pod --name cashewnut-db \
+  -e POSTGRES_DB=cashewnut \
+  -e POSTGRES_USER=cashewnut \
+  -e POSTGRES_PASSWORD="$POSTGRES_PASSWORD" \
+  -v cashewnut-db-data:/var/lib/postgresql/data:Z \
+  docker.io/library/postgres:16
+
+podman run -d --pod cashewnut-pod --name cashewnut-redis \
+  -v cashewnut-redis-data:/data:Z \
+  docker.io/library/redis:latest
+
+podman run -d --pod cashewnut-pod --name cashewnut-server \
+  -e NODE_PORT=3000 \
+  -e SERVER_URL="$SERVER_URL" \
+  -e PG_DATABASE_URL="postgresql://cashewnut:$POSTGRES_PASSWORD@cashewnut-db:5432/cashewnut" \
+  -e REDIS_URL="redis://cashewnut-redis:6379" \
+  -e APP_SECRET="$APP_SECRET" \
+  -e NODE_ENV=production \
+  -e LOG_LEVEL=info \
+  -v cashewnut-server-data:/app/docker-data:Z \
+  docker.io/cashewnutcrm/cashewnut:latest
+
+podman run -d --pod cashewnut-pod --name cashewnut-worker \
+  --init \
+  -e SERVER_URL="$SERVER_URL" \
+  -e PG_DATABASE_URL="postgresql://cashewnut:$POSTGRES_PASSWORD@cashewnut-db:5432/cashewnut" \
+  -e REDIS_URL="redis://cashewnut-redis:6379" \
+  -e APP_SECRET="$APP_SECRET" \
+  -e DISABLE_DB_MIGRATIONS=true \
+  -e NODE_ENV=production \
+  -e LOG_LEVEL=info \
+  -v cashewnut-server-data:/app/docker-data:Z \
+  docker.io/cashewnutcrm/cashewnut:latest \
+  yarn worker:prod
+
+# wait some time, check status
+sleep 30
+podman ps --pod -f name=cashewnut-pod
+
+
+mkdir -p ~/.config/systemd/user
+if [ ! -f "cashewnutcrm.service" ]; then
+    echo "Error: cashewnutcrm.service file not found"
+    exit 1
+fi
+cp cashewnutcrm.service ~/.config/systemd/user
+
+systemctl --user daemon-reload
+systemctl --user enable cashewnutcrm.service
+systemctl --user start cashewnutcrm.service
+

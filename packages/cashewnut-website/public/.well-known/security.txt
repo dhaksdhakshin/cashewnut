@@ -1,0 +1,5 @@
+Contact: https://github.com/cashewnuthq/cashewnut/issues/new
+Contact: security@cashewnut.com
+Preferred-Languages: en
+Canonical: https://cashewnut.com/.well-known/security.txt
+Policy: https://github.com/cashewnuthq/cashewnut/security/policy

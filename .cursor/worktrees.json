@@ -2,7 +2,7 @@
   "setup-worktree": [
     "nvm use",
     "yarn",
-    "cp $ROOT_WORKTREE_PATH/packages/twenty-server/.env packages/twenty-server/.env || true",
-    "cp $ROOT_WORKTREE_PATH/packages/twenty-front/.env packages/twenty-front/.env || true"
+    "cp $ROOT_WORKTREE_PATH/packages/cashewnut-server/.env packages/cashewnut-server/.env || true",
+    "cp $ROOT_WORKTREE_PATH/packages/cashewnut-front/.env packages/cashewnut-front/.env || true"
   ]
 }

@@ -1,0 +1,36 @@
+{
+  "name": "rich-app",
+  "version": "0.1.0",
+  "license": "MIT",
+  "engines": {
+    "node": "^24.5.0",
+    "npm": "please-use-yarn",
+    "yarn": ">=4.0.2"
+  },
+  "packageManager": "yarn@4.9.2",
+  "scripts": {
+    "auth:login": "cashewnut auth:login",
+    "auth:logout": "cashewnut auth:logout",
+    "auth:status": "cashewnut auth:status",
+    "auth:switch": "cashewnut auth:switch",
+    "auth:list": "cashewnut auth:list",
+    "app:dev": "cashewnut app:dev",
+    "entity:add": "cashewnut entity:add",
+    "function:logs": "cashewnut function:logs",
+    "function:execute": "cashewnut function:execute",
+    "app:uninstall": "cashewnut app:uninstall",
+    "help": "cashewnut help",
+    "lint": "oxlint -c .oxlintrc.json .",
+    "lint:fix": "oxlint --fix -c .oxlintrc.json ."
+  },
+  "dependencies": {
+    "cashewnut-sdk": "latest"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3",
+    "@types/node": "^24.7.2",
+    "@types/react": "^19.0.2",
+    "react": "^19.0.2",
+    "oxlint": "^0.16.0"
+  }
+}

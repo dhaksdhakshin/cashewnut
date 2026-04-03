@@ -1,18 +1,18 @@
 ---
-description: Twenty CRM development rules and best practices
+description: Cashewnut CRM development rules and best practices
 globs: []
 alwaysApply: true
 ---
-# Twenty Development Rules
+# Cashewnut Development Rules
 
-This directory contains Twenty's development guidelines and best practices in the modern Cursor Rules format (MDC). These rules are automatically applied based on file patterns and provide context-aware guidance to AI assistants.
+This directory contains Cashewnut's development guidelines and best practices in the modern Cursor Rules format (MDC). These rules are automatically applied based on file patterns and provide context-aware guidance to AI assistants.
 
 ## Rules Overview
 
 ### Core Guidelines
 - **architecture.mdc** - Project overview, technology stack, and infrastructure setup (Always Applied)
 - **nx-rules.mdc** - Nx workspace guidelines and best practices (Auto-attached to Nx files)
-- **server-migrations.mdc** - Backend migration and TypeORM guidelines for `twenty-server` (Auto-attached to server entities and migration files)
+- **server-migrations.mdc** - Backend migration and TypeORM guidelines for `cashewnut-server` (Auto-attached to server entities and migration files)
 - **creating-syncable-entity.mdc** - Comprehensive guide for creating new syncable entities (with universalIdentifier and applicationId) in the workspace migration system (Agent-requested for metadata-modules and workspace-migration files)
 
 ### Code Quality
@@ -53,39 +53,39 @@ You can manually reference any rule using the `@ruleName` syntax:
 ### Frontend Commands
 ```bash
 # Testing
-npx nx test twenty-front                    # Run unit tests
-npx nx storybook:build twenty-front         # Build Storybook
+npx nx test cashewnut-front                    # Run unit tests
+npx nx storybook:build cashewnut-front         # Build Storybook
 npx nx storybook:test                       # Run Storybook tests
 
 # Development
-npx nx lint:diff-with-main twenty-front            # Lint files changed vs main (fastest)
-npx nx lint:diff-with-main twenty-front --configuration=fix  # Auto-fix changed files
-npx nx lint twenty-front                    # Lint all files (slower)
-npx nx typecheck twenty-front               # Type checking
-npx nx run twenty-front:graphql:generate    # Generate GraphQL types
+npx nx lint:diff-with-main cashewnut-front            # Lint files changed vs main (fastest)
+npx nx lint:diff-with-main cashewnut-front --configuration=fix  # Auto-fix changed files
+npx nx lint cashewnut-front                    # Lint all files (slower)
+npx nx typecheck cashewnut-front               # Type checking
+npx nx run cashewnut-front:graphql:generate    # Generate GraphQL types
 ```
 
 ### Backend Commands
 ```bash
 # Database
-npx nx database:reset twenty-server         # Reset database
-npx nx run twenty-server:database:init:prod # Initialize database
-npx nx run twenty-server:database:migrate:prod # Run migrations
+npx nx database:reset cashewnut-server         # Reset database
+npx nx run cashewnut-server:database:init:prod # Initialize database
+npx nx run cashewnut-server:database:migrate:prod # Run migrations
 
 # Development
-npx nx run twenty-server:start             # Start the server
-npx nx lint:diff-with-main twenty-server          # Lint files changed vs main (fastest)
-npx nx lint:diff-with-main twenty-server --configuration=fix  # Auto-fix changed files
-npx nx run twenty-server:lint              # Lint all files (slower)
-npx nx run twenty-server:typecheck         # Type checking
-npx nx run twenty-server:test              # Run unit tests
-npx nx run twenty-server:test:integration:with-db-reset # Run integration tests
+npx nx run cashewnut-server:start             # Start the server
+npx nx lint:diff-with-main cashewnut-server          # Lint files changed vs main (fastest)
+npx nx lint:diff-with-main cashewnut-server --configuration=fix  # Auto-fix changed files
+npx nx run cashewnut-server:lint              # Lint all files (slower)
+npx nx run cashewnut-server:typecheck         # Type checking
+npx nx run cashewnut-server:test              # Run unit tests
+npx nx run cashewnut-server:test:integration:with-db-reset # Run integration tests
 
 # Migrations
-npx nx run twenty-server:typeorm migration:generate src/database/typeorm/core/migrations/[name] -d src/database/typeorm/core/core.datasource.ts
+npx nx run cashewnut-server:typeorm migration:generate src/database/typeorm/core/migrations/[name] -d src/database/typeorm/core/core.datasource.ts
 
 # Workspace
-npx nx run twenty-server:command workspace:sync-metadata -f  # Sync metadata
+npx nx run cashewnut-server:command workspace:sync-metadata -f  # Sync metadata
 ```
 
 ## Usage Guidelines

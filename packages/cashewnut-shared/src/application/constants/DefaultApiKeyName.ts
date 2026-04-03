@@ -1,0 +1,1 @@
+export const DEFAULT_API_KEY_NAME = 'CASHEWNUT_API_KEY';

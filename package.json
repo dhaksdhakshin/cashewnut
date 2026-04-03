@@ -173,7 +173,7 @@
     "yarn": ">=4.0.2"
   },
   "license": "AGPL-3.0",
-  "name": "twenty",
+  "name": "cashewnut",
   "packageManager": "yarn@4.9.2",
   "resolutions": {
     "graphql": "16.8.1",
@@ -188,28 +188,28 @@
   "version": "0.2.1",
   "nx": {},
   "scripts": {
-    "docs:generate": "tsx packages/twenty-docs/scripts/generate-docs-json.ts",
-    "docs:generate-navigation-template": "tsx packages/twenty-docs/scripts/generate-navigation-template.ts",
-    "docs:generate-paths": "tsx packages/twenty-docs/scripts/generate-documentation-paths.ts",
-    "start": "npx concurrently --kill-others 'npx nx run-many -t start -p twenty-server twenty-front' 'npx wait-on tcp:3000 && npx nx run twenty-server:worker'"
+    "docs:generate": "tsx packages/cashewnut-docs/scripts/generate-docs-json.ts",
+    "docs:generate-navigation-template": "tsx packages/cashewnut-docs/scripts/generate-navigation-template.ts",
+    "docs:generate-paths": "tsx packages/cashewnut-docs/scripts/generate-documentation-paths.ts",
+    "start": "npx concurrently --kill-others 'npx nx run-many -t start -p cashewnut-server cashewnut-front' 'npx wait-on tcp:3000 && npx nx run cashewnut-server:worker'"
   },
   "workspaces": {
     "packages": [
-      "packages/twenty-front",
-      "packages/twenty-server",
-      "packages/twenty-emails",
-      "packages/twenty-ui",
-      "packages/twenty-utils",
-      "packages/twenty-zapier",
-      "packages/twenty-website",
-      "packages/twenty-docs",
-      "packages/twenty-e2e-testing",
-      "packages/twenty-shared",
-      "packages/twenty-sdk",
-      "packages/twenty-apps",
-      "packages/twenty-cli",
-      "packages/create-twenty-app",
-      "packages/twenty-oxlint-rules"
+      "packages/cashewnut-front",
+      "packages/cashewnut-server",
+      "packages/cashewnut-emails",
+      "packages/cashewnut-ui",
+      "packages/cashewnut-utils",
+      "packages/cashewnut-zapier",
+      "packages/cashewnut-website",
+      "packages/cashewnut-docs",
+      "packages/cashewnut-e2e-testing",
+      "packages/cashewnut-shared",
+      "packages/cashewnut-sdk",
+      "packages/cashewnut-apps",
+      "packages/cashewnut-cli",
+      "packages/create-cashewnut-app",
+      "packages/cashewnut-oxlint-rules"
     ]
   },
   "prettier": {
